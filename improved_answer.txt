@@ -1,0 +1,60 @@
+**Overfitting** is a situation where a machine‑learning model learns not only the true underlying pattern in the data but also the random noise or “small” idiosyncrasies specific to that particular dataset. As a result, the model performs very well on the training (or development) data because it essentially memorizes it, but its predictive performance on unseen, test data is usually **lower** than it would be if it generalised.
+
+| Aspect | Model Behaviour in Overfitting |
+|--------|--------------------------------|
+| Training set (or validation set) | Extremely low error – the model captures everything it sees. |
+| Test / held‑out set (unseen data) | Higher error – the noise it absorbed is discarded. |
+
+---
+
+### Intuitive Analogy
+Imagine a black box that is asked to “draw” the shape of a graph from a handful of marked points (the training examples). If the model overfits, it will produce a curve that passes *exactly* through each marked point (perfect fit). When we later test the curve on another piece of graph that was never shown to the box, it will look jagged or erratic because it followed the quirks of the original points and ignored the underlying trend.
+
+---
+
+### Concrete Example: Polynomial Regression
+
+Suppose we have the simple dataset  
+
+| x | y |
+|---|---|
+| 0 | 1 |
+| 1 | 1.5 |
+| 2 | 3 |
+| 3 | 5 |
+
+We fit a **cubic polynomial** \( p(x) = a x^3 + b x^2 + c x + d \). With four data points, it is *possible* for a cubic to pass through all of them exactly (zero training error). The resulting curve may look something like:
+
+```
+y
+5 +|\
+  | \
+  |  \   (sharp peaks near x=0 and x=3)
+3 +/      \
+ |      \
+ |       \
+ 1 +    /
+ |   /
+ 0+/
+   0   1   2   3   x
+```
+
+Now we take a *new* test point \( x = 4 \). The polynomial prediction for \(x=4\) might be 27 (because of the extreme curvature caused by the four‑order term). The underlying relationship is much milder (perhaps \( y \approx 1.5 x \)). The test error is huge, **exactly the hallmark of overfitting**.
+
+**How to curb it:**  
+- Use a **lower‑degree** polynomial (e.g., linear or quadratic).  
+- Apply **regularisation** (L1/L2) or **shrinkage**, or  
+- Perform **k‑fold cross‑validation** to detect when training error no longer improves while validation error stays high.
+
+---
+
+### Quick Checklist to Detect Overfitting
+
+1. **Training loss ≈ 0** (or much lower than test loss).  
+2. **Validation/test loss is high** and widens the gap between training and test losses.  
+3. **Model complexity** (e.g., degree of a polynomial, number of tree depth, width of a neural net) is excessive for the amount of data.  
+4. **Feature sets** include many correlated or noisy features.
+
+---
+
+**In short:** Overfitting occurs when a model learns the noise of a dataset rather than the underlying signal, leading to excellent fit on data it has seen but poor performance on new, unseen data. Practising **regularisation**, **validation**, and **controlling model complexity** are the primary defenses.

@@ -1,0 +1,120 @@
+# Interview‑Preparation Road‑Map  
+*Based on the 9 sample interview questions (theory, coding, system‑design, behavioural, practical).*
+
+---
+
+## 1. Overview  
+
+| Goal | 1‑day to 2‑week plan |
+|------|----------------------|
+| **Master fundamentals** (JS equality, linked‑list pointer technique, algorithmic complexity) | 1‑2 h per day – theory flashcards |
+| **Solidify coding** (two‑pointer & sliding‑window) | 3‑4 h per day – write a solution, review & refactor |
+| **System‑design basics** (URL shortener, real‑time analytics) | 1‑h per day – diagram on paper, note key trade‑offs |
+| **Behavioural / STAR** (bug‑report, root‑cause analysis) | 1‑h per day – write STAR story, rehearse |
+| **Practical / edge‑case handling** | 30 min / day – read & discuss short‑answer prompts |
+
+> **Study method** – 5‑minute “explain‑in‑plain‑English” after each answer, 10‑minute coding write‑code, 15‑minute live explanation (write on a whiteboard or talk aloud).
+
+---
+
+## 2. Knowledge Areas & Core Content  
+
+### 2.1 Programming Fundamentals (JS & Python‑style strings)
+
+| # | Question | Core Answer | How to Remember |
+|---|----------|-------------|-----------------|
+| 1 | `==` vs `===` in JavaScript, example | `==` does type‑conversion (e.g., `1 == "1"` → true). `===` is strict, no conversion (e.g., `typeof 1 === "1"` → false). | Keep **Coercion → toString/Not** under `==`; **Strict → same object/value** under `===`. |
+| 2 | Python‑style string function (sliding window) | Use two pointers, a hashset, expand right while char not in set, shrink left when duplicate. Complexity O(n) time, O(min(m, n)) space. | Visualize a “moving window” on a string; the set holds *unique* chars in the current window. |
+| 3 | Legacy script → cloud‑scale | Classify I/O, make `greeting()` pure function, use `async/await` (or `awaitio`) to stream without blocking. | Think **I/O → non‑blocking**; **Logic → isolated**, **Concurrency → async**. |
+
+**Practice** – Write a tiny JS/Node program that prompts for a name and logs a greeting, then convert it to an `async` handler that simulates batch processing.
+
+---
+
+### 2.2 Data Structures & Algorithms  
+
+| # | Question | Core Answer | Complexity | Quick Tip |
+|---|----------|-------------|------------|-----------|
+| 4 | Hash‑table insertion/deletion | O(1) **amortized** for both ops | Use bucket + chaining/dynamic resizing | Remember *average* – worst‑case can be O(n). |
+| 5 | Singly‑linked `findKthFromEnd` | Fast → slow gap = k nodes. One pass, O(1) extra. | O(n) time, O(1) space | Slides show “pointer distance = k”. |
+| 6 | Offline e‑commerce validation | Hash‑set of required IDs; single pass O(N) per order; stream O(1) memory. | O(N) time, O(k) space (set) | Emphasise *no extra copies* of the list. |
+| 7 | Kafka → TSDB pipeline | Buffer → Kafka (eventual) → Write to InfluxDB → Down‑sample query. | < 50 ms latency for 10k devices | Guarantees scalability & compaction. |
+
+**Mini‑Exercise** – Implement `findKthFromEnd` without recursion. Visualise with two variables `fast = slow`.  
+
+---
+
+### 2.3 System Design  
+
+| # | Question | Key Model / Design | Scalability Highlights |
+|---|----------|-------------------|--------------------------|
+| 3 | URL shortener | `urls(id, original_url, token)` + `tokens` map. Generate random 0‑9+/./ letters. | Load‑balanced instances, write‑optimized DB, token cache (Redis). |
+| 8 | Real‑time dashboard | Event buffer (Kafka) → store each event in TSDB; downstream down‑sample + per‑device aggregation. | Horizontal Kafka producers, DB replication, sliding‑window calculations on server side. |
+
+**Sketch Prompt** – Draw a block diagram: *User → API Service (token generation & redirect) → Hash table + DB → Frontend*.  
+Add a note: “Cache token ↔ original URL in Redis to avoid DB hit on short clicks.”
+
+---
+
+### 2.4 Problem‑Solving & Whiteboard Coding  
+
+| # | Question | Slide‑Technique |
+|---|----------|-----------------|
+| 9 | 30‑day rolling average from hourly temps | Use a size‑k circular queue (queue) to hold last 30 days. Sum + new value = new average = sum/k. | Keep a running `total`; `total = total - pop + push`. |
+| 10 | Binary‑pointer 2‑Sum (already known) – just be ready to draw the loop. | Write `left = 0, right = n‑1` and move accordingly. |
+
+---
+
+### 2.5 Behavioral / STAR  
+
+| Scenario | STAR Outline |
+|----------|--------------|
+| Critical bug discovered after hours | **S**: Deadline pressured, bug in production. **T**: Stop the rollout. **A**: Alert on‑call, roll back, triage, write up. **R**: Root cause fixed, process improved, no repeat. |
+| Late‑night incident, team communication | Same STAR – “documented in post‑mortem, shared with all engineers”. |
+
+**Rehearsal** – Record yourself delivering each STAR (< 2 min each).  
+
+---
+
+## 3. Daily Study Schedule (2‑week example)
+
+| Day | Focus | Activities | Output |
+|-----|-------|------------|--------|
+| Mon | Theory: JS equality | Flashcards (2 min each) + write code snippet for `===` vs `==` | 5‑line script |
+| Tue | Algorithm: two‑pointer 2‑Sum | Code walkthrough, draw pointer diagram | Whiteboard sketch |
+| Wed | System: URL shortener | Diagram in Lucidchart, list trade‑offs | 1‑page design |
+| Thu | Behavioural – STAR | Record explanation, edit to 1‑min story | Short video |
+| Fri | Practice coding: 30‑day avg | Implement queue + average; test edge cases | Unit test |
+| Sat | Review all answers | Group quiz (questions mixed) | Self‑quiz sheet |
+| Sun | Rest / Light reading | Optional: watch “How Algorithms Work” video | N/A |
+
+*Repeat cycle, swapping focus if needed.*  
+
+---
+
+## 4. Checklist Before Day‑Of  
+
+- [ ] All **key answers** memorized → can explain in < 2 min.  
+- [ ] Three **coding sketches** on a whiteboard (2‑Sum, KthFromEnd, Sliding Window).  
+- [ ] One‑page **URL‑shortener diagram** (hash‑map + DB).  
+- [ ] STAR story(s) rehearsed twice, with concise language.  
+- [ ] Know **emergency fallback**: rollback, monitor, post‑mortem.  
+
+---
+
+### Quick Reference Card (one‑page)
+
+| Area | Core Answer | 2‑Minute Explanation |
+|------|-------------|----------------------|
+| `==` vs `===` | `==` converts types (`1 == "1"` → true). `===` checks exact type & value (`typeof 1 === "1"` → false). |
+| Hash‑table op | O(1) amortized using buckets & dynamic sizing. |
+| Kth from end | Fast‑slow gap = k, one pass. |
+| 30‑day avg | Circular queue of 30 values, running sum / k. |
+| URL shortener | `urls(id, orig, token)`, random token, Redis cache, load‑balanced. |
+| Critical bug | **S** deadline, **T** stop rollout, **A** alert‑rollback‑fix, **R** post‑mortem. |
+
+Print & keep it handy on the day of the interview.
+
+--- 
+
+**Good luck!** Use this plan, practice the 2‑minute explanations, and you’ll be ready to tackle all the topics presented.
